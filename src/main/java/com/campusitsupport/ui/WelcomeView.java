@@ -18,8 +18,7 @@ public class WelcomeView {
         VBox portalPanel = createPortalPanel();
 
         HBox root = new HBox(
-                brandingPanel, portalPanel
-        );
+                brandingPanel, portalPanel);
 
         HBox.setHgrow(brandingPanel, Priority.ALWAYS);
         HBox.setHgrow(portalPanel, Priority.ALWAYS);
@@ -39,21 +38,18 @@ public class WelcomeView {
         brand.getStyleClass().add("brand-name");
 
         Label headline = new Label(
-                "Technology support,\nsimplified."
-        );
+                "Technology support,\nsimplified.");
         headline.getStyleClass().add("brand-headline");
 
         Label description = new Label(
                 "Your central workspace for reporting, "
-                + "managing and resolving campus IT issues."
-        );
+                        + "managing and resolving campus IT issues.");
         description.getStyleClass().add("brand-description");
         description.setWrapText(true);
         description.setMaxWidth(360);
 
         Label footer = new Label(
-                "CAMPUS SERVICES  /  IT SUPPORT"
-        );
+                "CAMPUS SERVICES  /  IT SUPPORT");
         footer.getStyleClass().add("brand-footer");
 
         VBox panel = new VBox(
@@ -62,8 +58,7 @@ public class WelcomeView {
                 brand,
                 headline,
                 description,
-                footer
-        );
+                footer);
 
         panel.getStyleClass().add("branding-panel");
         panel.setAlignment(Pos.CENTER_LEFT);
@@ -80,31 +75,25 @@ public class WelcomeView {
         heading.setWrapText(true);
 
         Label description = new Label(
-                "Select your workspace to continue."
-        );
+                "Select your workspace to continue.");
         description.getStyleClass().add("muted-text");
 
         Button studentButton = createPortalButton(
                 "Student portal",
-                "Submit and track support requests"
-        );
+                "Submit and track support requests");
 
         Button staffButton = createPortalButton(
                 "IT staff portal",
-                "Manage and resolve support tickets"
-        );
+                "Manage and resolve support tickets");
 
         studentButton.setOnAction(
-                event -> showComingSoon("Student portal")
-        );
+                event -> showComingSoon("Student portal"));
 
         staffButton.setOnAction(
-                event -> showComingSoon("IT staff portal")
-        );
+                event -> showComingSoon("IT staff portal"));
 
         Label footer = new Label(
-                "CampusIT Support Center  •  Version 1.0"
-        );
+                "CampusIT Support Center  •  Version 1.0");
         footer.getStyleClass().add("portal-footer");
 
         VBox panel = new VBox(
@@ -113,8 +102,7 @@ public class WelcomeView {
                 description,
                 studentButton,
                 staffButton,
-                footer
-        );
+                footer);
 
         panel.getStyleClass().add("portal-panel");
         panel.setAlignment(Pos.CENTER_LEFT);
@@ -136,14 +124,19 @@ public class WelcomeView {
         descriptionLabel.setWrapText(true);
 
         VBox content = new VBox(
-                6, titleLabel, descriptionLabel
-        );
+                6, titleLabel, descriptionLabel);
 
         content.setAlignment(Pos.CENTER_LEFT);
 
         Button button = new Button();
         button.setGraphic(content);
+
         button.setMaxWidth(Double.MAX_VALUE);
+
+        button.setMinHeight(80);
+        button.setPrefHeight(80);
+        button.setMaxHeight(80);
+
         button.setAlignment(Pos.CENTER_LEFT);
         button.getStyleClass().add("portal-button");
 
@@ -153,14 +146,12 @@ public class WelcomeView {
     private void showComingSoon(String portal) {
 
         Alert alert = new Alert(
-                Alert.AlertType.INFORMATION
-        );
+                Alert.AlertType.INFORMATION);
 
         alert.setTitle("CampusIT");
         alert.setHeaderText(portal);
         alert.setContentText(
-                "This workspace is currently under development."
-        );
+                "This workspace is currently under development.");
 
         alert.showAndWait();
     }
