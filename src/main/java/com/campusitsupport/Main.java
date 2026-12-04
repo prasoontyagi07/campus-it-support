@@ -2,13 +2,16 @@ package com.campusitsupport;
 
 import com.campusitsupport.model.Actor;
 import com.campusitsupport.model.UserRole;
-import com.campusitsupport.repository.InMemoryTicketRepository;
+import com.campusitsupport.config.MongoConfig;
+import com.campusitsupport.repository.MongoTicketRepository;
 import com.campusitsupport.service.TicketService;
 import com.campusitsupport.ui.DashboardView;
 import com.campusitsupport.ui.WelcomeView;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.util.Objects;
@@ -18,11 +21,24 @@ public class Main extends Application {
     private Scene scene;
     // One shared service across both simulated workspaces.
     private TicketService service;
+    private MongoConfig mongo;
 
     @Override
     public void start(Stage stage) {
         this.stage = stage;
-        service = new TicketService(new InMemoryTicketRepository());
+        try {
+            mongo = MongoConfig.connect();
+            service = new TicketService(new MongoTicketRepository(mongo.database()));
+            System.out.println("MongoDB connected: " + MongoConfig.DATABASE_NAME);
+        } catch (RuntimeException ex) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("CampusIT | Database connection");
+            alert.setHeaderText("Unable to start CampusIT");
+            alert.setContentText(ex.getMessage());
+            alert.showAndWait();
+            Platform.exit();
+            return;
+        }
         scene = new Scene(new WelcomeView(this::enterWorkspace).getView(), 1180, 760);
         scene.getStylesheets().addAll(
                 Objects.requireNonNull(getClass().getResource("/css/styles.css")).toExternalForm(),
@@ -53,6 +69,11 @@ public class Main extends Application {
             Actor actor = new Actor(id, role);
             scene.setRoot(new DashboardView(service, actor, this::showWelcome).getView());
         });
+    }
+
+    @Override
+    public void stop() {
+        if (mongo != null) mongo.close();
     }
 
     public static void main(String[] args) { launch(args); }
