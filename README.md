@@ -39,4 +39,4 @@ Simulated identifiers are not authentication. Single running desktop instance; n
 
 ## Required submission links
 - Git repository URL: https://github.com/prasoontyagi07/campus-it-support
-- Technical demonstration video URL:
+- Technical demonstration video URL: https://www.youtube.com/watch?v=zR6yoGGHvlM
